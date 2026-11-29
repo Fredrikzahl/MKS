@@ -12,7 +12,7 @@ def L(no, en):
     return f'<span class="no">{no}</span><span class="en">{en}</span>'
 
 # Web3Forms-nøkkel for post@kurtsandnes.no (hentes gratis på web3forms.com). Tom = skjemaet viser e-post/SMS-reserven.
-WEB3FORMS_KEY = ''
+WEB3FORMS_KEY = '3777e1d9-5702-450e-980d-34c2da46d988'
 TEL = 'tel:+4790555989'
 SMS = 'sms:+4790555989?&body=Hei%20Kurt!%20'
 MAIL = 'mailto:post@kurtsandnes.no?subject=Br%C3%B8yting%20%2F%20befaring'
