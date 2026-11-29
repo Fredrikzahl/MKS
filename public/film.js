@@ -14,7 +14,7 @@
       /* bare når nettleseren nekter å spille (f.eks. iPhone i strømsparing): bytt til en animert versjon */
       if (anim || mks.reduce || !still) return; anim = true;
       var a = new Image(); a.onload = function(){ if (!vid.classList.contains('on')){ still.src = a.src; var src = still.parentNode.querySelector('source'); if (src) src.srcset = a.src; } };
-      a.src = portrait ? 'img/reel-anim-m.webp' : 'img/reel-anim.webp';
+      a.src = portrait ? 'img/reel2-anim-m.webp' : 'img/reel2-anim.webp';
     }
     play = function(){
       if (mks.reduce) return;
