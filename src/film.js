@@ -25,6 +25,8 @@
     else { play(); document.addEventListener('visibilitychange', function(){ if (!document.hidden && window.scrollY < filmEl.offsetHeight) play(); }); }
     /* vis filmen først når den faktisk går, og tone den inn over stillbildet */
     vid.addEventListener('playing', function(){ vid.classList.add('on'); });
+    /* noen nettlesere (bl.a. Safari) ignorerer autoplay til filmen er lastet: start den så snart den kan spilles */
+    ['loadeddata','canplay'].forEach(function(ev){ vid.addEventListener(ev, function(){ if (vid.paused && window.scrollY < filmEl.offsetHeight) play(); }); });
     /* står den fortsatt på pause etter noen sekunder (ikke bare buffrer), bruk animert reserve */
     setTimeout(function(){ if (vid.paused && !mks.reduce && window.scrollY < filmEl.offsetHeight) fallback(); }, 4000);
     /* noen mobiler slipper autoplay først ved første berøring */
