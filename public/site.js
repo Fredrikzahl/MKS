@@ -91,10 +91,24 @@
   /* ---------- galleri-lysboks ---------- */
   var lb = document.getElementById('lb');
   if (lb){
-    var lbImg = lb.querySelector('img');
+    var lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
+    var frames = [].slice.call(document.querySelectorAll('.frames .frame')), cur = -1;
+    function show(i){
+      if (!frames.length) return; cur = (i + frames.length) % frames.length;
+      var im = frames[cur].querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt;
+      if (cnt) cnt.textContent = (cur + 1) + ' / ' + frames.length;
+    }
+    frames.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); lb.showModal(); }); });
     document.querySelectorAll('.collage button, button.zoom').forEach(function(b){
-      b.addEventListener('click', function(){ var i = b.querySelector('img'); lbImg.src = b.dataset.full || i.src; lbImg.alt = i.alt; lb.showModal(); });
+      b.addEventListener('click', function(){ var i = b.querySelector('img'); cur = -1; if (cnt) cnt.textContent = ''; lbImg.src = b.dataset.full || i.src; lbImg.alt = i.alt; lb.showModal(); });
     });
+    var pv = lb.querySelector('.prev'), nx = lb.querySelector('.next');
+    if (pv) pv.addEventListener('click', function(e){ e.stopPropagation(); show(cur - 1); });
+    if (nx) nx.addEventListener('click', function(e){ e.stopPropagation(); show(cur + 1); });
+    lb.addEventListener('keydown', function(e){ if (cur < 0) return; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    var sx = null;
+    lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){ if (sx === null || cur < 0) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
     lb.addEventListener('click', function(e){ if (e.target === lb || e.target.closest('.x')) lb.close(); });
   }
 

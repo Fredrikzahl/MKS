@@ -6,8 +6,17 @@
     <p class="lede">{{L("Bilder fra jobben gjennom årene. Ikke alle maskinene er i dagens maskinpark.", "Photos from the job over the years. Not all machines are in today’s fleet.")}}</p>
   </div>
 </section>
-<section class="band" style="padding-top:0">
-  <div class="wrap"><div class="collage">{{GALLERY}}</div></div>
+<section class="wall" aria-label="Bildevegg">
+  <div class="wrap">
+    <ul class="frames">{{GALLERY}}</ul>
+    <p class="wall-note">{{L("Trykk på et bilde for å se det i farger og stor størrelse.", "Tap a photo to see it in colour and full size.")}}</p>
+  </div>
 </section>
-<dialog class="lb" id="lb"><button class="x" type="button">{{L("Lukk", "Close")}}</button><img alt=""></dialog>
+<dialog class="lb lb-gal" id="lb" aria-label="Bildevisning">
+  <button class="x" type="button">{{L("Lukk", "Close")}}</button>
+  <button class="nav prev" type="button" aria-label="Forrige bilde">‹</button>
+  <img alt="">
+  <button class="nav next" type="button" aria-label="Neste bilde">›</button>
+  <p class="count" aria-live="polite"></p>
+</dialog>
 {{CTA}}
