@@ -488,6 +488,120 @@ h1,h2{overflow-wrap:break-word;hyphens:manual}
 @media (max-width:420px){.choice>span{font-size:.95rem}}
 .film .still.anim{animation:none;transform:none}
 
+/* ================= siste finpuss: mykere og mer moderne uttrykk, enklere kontakt ================= */
+:root{--r:14px;--r-sm:10px;--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-padding-top:90px}
+.ic{flex:none;width:1.15em;height:1.15em}
+.btn{border-radius:var(--r-sm);gap:9px;transition:background .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s;font-weight:600}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(245,184,0,.18)}
+.btn.ghost{backdrop-filter:blur(6px);background:rgba(12,22,38,.35)}
+.btn.ghost:hover,.btn.back:hover,.btn.dark:hover{box-shadow:none}
+.lang,.burger{border-radius:var(--r-sm)}
+.chips li{border-radius:999px;padding:6px 12px}
+
+/* telefon i toppen */
+.top-tel{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--snow);padding:9px 14px;border:1px solid color-mix(in srgb,var(--snow) 30%,transparent);border-radius:999px;white-space:nowrap;transition:border-color .2s,background .2s}
+.top-tel .ic{color:var(--beacon)}
+.top-tel:hover{border-color:var(--beacon);background:rgba(245,184,0,.08)}
+.nav a.btn{padding:10px 16px}
+@media (max-width:1180px) and (min-width:961px){.top-tel span{display:none}.top-tel{padding:9px 11px}}
+@media (max-width:960px){.top .top-tel{order:2;margin-left:auto;padding:9px 12px}.top .top-tel span{font-size:.9rem}.top .lang{margin-left:0}}
+@media (max-width:420px){.top .top-tel span{display:none}}
+
+/* forside-film: stillbildet er første bilde i filmen og står rolig, filmen tones inn over */
+.film .still{animation:none;transform:none}
+#reel{transition:opacity .6s ease}
+.film .c1 .ctas .btn{padding:14px 20px}
+.alt-contact{margin-top:14px!important;font-size:.98rem!important;color:#dfe5ec}
+.alt-contact a{color:var(--snow);text-decoration:underline;text-decoration-color:var(--beacon);text-underline-offset:4px;text-decoration-thickness:2px;font-weight:600}
+.alt-contact a:hover{color:var(--beacon)}
+
+/* kort og bilder med myke hjørner */
+.showcase{gap:12px;padding:12px clamp(12px,1.6vw,20px) 0}
+.sc{border-radius:var(--r);overflow:hidden;border:1px solid var(--night-3)}
+.sc .go{border-radius:999px;padding:9px 14px}
+.digital,.befaring,.unit,.case,.person,.active-box,.cabshot,.aside,.done-box,.door{border-radius:var(--r);overflow:hidden}
+.svc-photo img,.fleet-hero img,.dig-img img,.summer-li img,.collage img,dialog.lb img{border-radius:var(--r)}
+.svc-list li{transition:padding-left .3s var(--ease)}
+.promise-box{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.choice>span,input[type=text],input[type=email],input[type=tel],textarea{border-radius:var(--r-sm)}
+.choice>span{transition:border-color .15s,background .15s}
+.choice:hover>span{border-color:#8b96a8}
+dialog.lb .x{border-radius:999px;padding:9px 14px}
+.zi{border-radius:8px!important}
+
+/* hurtigkontakt øverst i kontaktdelen */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.qc{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;border:2px solid #e1e5eb;border-radius:var(--r);text-decoration:none;color:#0C1626;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s;min-width:0}
+.qc:hover{border-color:#0C1626;transform:translateY(-2px);box-shadow:0 12px 26px rgba(12,22,38,.12)}
+.qc .ic{width:46px;height:46px;padding:12px;border-radius:50%;background:#f3f1ea;color:#0C1626;box-sizing:border-box}
+.qc>span{display:grid;gap:1px;min-width:0}
+.qc b{font-family:var(--display);font-size:1.45rem;font-weight:800;text-transform:uppercase;line-height:1}
+.qc em{font-style:normal;color:#53627a;font-size:.93rem;overflow-wrap:anywhere}
+.qc.call{background:#0C1626;border-color:#0C1626;color:var(--snow)}
+.qc.call .ic{background:var(--beacon);color:#111}
+.qc.call em{color:var(--beacon);font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.or-form{color:#41506a;font-size:1.02rem;margin-top:4px}
+@media (max-width:860px){.quick{grid-template-columns:minmax(0,1fr)}.qc{padding:14px 16px}}
+
+/* Kurt personlig i sideboksen */
+.aside{gap:12px;padding:22px}
+.aside .who{display:flex;gap:14px;align-items:center}
+.aside .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--beacon);flex:none}
+.aside .who h3{font-size:1.45rem}
+.aside .who p{font-size:.9rem;line-height:1.4}
+.aside .phone{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:2.1rem;margin-top:6px;font-variant-numeric:tabular-nums}
+.aside .phone .ic{width:28px;height:28px}
+.aside .mail{display:flex;align-items:center;gap:10px;font-size:1.15rem}
+.aside .mail .ic{width:22px;height:22px}
+.aside .phone:hover,.aside .mail:hover{color:#ffd23f}
+.aside-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.aside .copy{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;text-decoration:none;color:var(--snow);font-size:.8rem}
+.aside .copy:hover{border-color:var(--frost)}
+.aside .copy .ic{width:15px;height:15px}
+
+/* reserve hvis skjemaet ikke kommer fram */
+.demo{font-family:var(--body);font-size:.98rem;background:#fff6d6;border:1px solid #f0d77a;border-radius:var(--r-sm);padding:16px;color:#3d2f00;display:grid;gap:12px}
+.demo .ctas{display:flex;flex-wrap:wrap;gap:8px}
+.demo .btn{padding:11px 14px;font-size:.95rem}
+
+/* kontakt-bånd på undersidene */
+.cta-band .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+/* footer med ikoner */
+.foot p a{display:inline-flex;align-items:center;gap:8px;padding:3px 0}
+.foot p a .ic{width:16px;height:16px;color:var(--beacon)}
+
+/* kontaktlinje nederst på mobil: alltid synlig */
+@media (max-width:760px){
+  .mcta{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;padding:8px var(--gut-r) calc(8px + env(safe-area-inset-bottom,0px)) var(--gut);background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .mcta .mc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:var(--r-sm);text-decoration:none;color:var(--snow);background:rgba(243,241,234,.06);border:1px solid var(--night-3);font-size:.74rem;font-weight:600;letter-spacing:.02em}
+  .mcta .mc .ic{width:21px;height:21px}
+  .mcta .mc.call{background:var(--beacon);border-color:var(--beacon);color:#111;font-size:.82rem}
+  .mcta .mc:active{transform:scale(.97)}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .film .cap.c1{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .film .c1 .ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .film .c1 .ctas .btn{justify-content:center;padding:13px 16px}
+  .film .c1 .ctas .btn.ghost{display:none}
+  .alt-contact{font-size:.92rem!important}
+}
+
+@media (max-width:700px){.badge30{display:none}}
+
+/* rolig innfading når man scroller */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media (max-width:860px){
+  .quick{grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+  .qc{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 8px}
+  .qc>span{justify-items:center}
+  .qc b{font-size:1.15rem}
+  .qc em{display:none}
+  .qc.call em{display:block;font-size:.95rem}
+}
+@media (max-width:760px){.top .top-tel{display:none}.top .lang{margin-left:auto}}
 /* ---------- galleri: bildevegg med innrammede bilder ---------- */
 .wall{--wall:#ebe8e2;--wall-2:#dcd8d0;position:relative;padding-block:clamp(56px,8vw,120px);background:
   radial-gradient(ellipse 55% 38% at 20% 0%,rgba(255,255,255,.75),transparent 70%),

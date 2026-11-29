@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Sandnes;Kurt;;;
+FN:Kurt Sandnes
+ORG:Maskinentreprenør Kurt Sandnes AS
+TITLE:Daglig leder
+TEL;TYPE=CELL,VOICE:+4790555989
+EMAIL;TYPE=WORK:post@kurtsandnes.no
+ADR;TYPE=WORK:;;Langsundveien 918;Hansnes;;9130;Norge
+URL:https://kurtsandnes.no
+NOTE:Brøyting og vintervedlikehold i Tromsø siden 1997.
+END:VCARD

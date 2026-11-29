@@ -29,11 +29,11 @@
 
   /* ---------- header + mobil-CTA ---------- */
   var top = document.querySelector('.top'), mcta = document.querySelector('.mcta'), isHome = document.body.classList.contains('home');
-  function onScroll(){ var y = window.scrollY, h = window.innerHeight; if (isHome) top.classList.toggle('solid', y > h * 0.5); if (mcta) mcta.classList.toggle('show', isHome ? y > h * 1.2 : y > 200); }
+  function onScroll(){ var y = window.scrollY, h = window.innerHeight; if (isHome) top.classList.toggle('solid', y > h * 0.5); if (mcta) mcta.classList.add('show'); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
   /* ---------- kopier telefon og e-post ---------- */
-  document.querySelectorAll('.copy').forEach(function(b){
+  document.querySelectorAll('button.copy').forEach(function(b){
     b.addEventListener('click', function(){
       var lbl = b.innerHTML, done = function(){ b.innerHTML = '<span class="no">Kopiert</span><span class="en">Copied</span>'; setTimeout(function(){ b.innerHTML = lbl; }, 1600); };
       var sel = function(){ var r = document.createRange(); r.selectNodeContents(b.dataset.copy ? document.querySelector('.aside .mail') : document.querySelector('.phone')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
@@ -82,6 +82,14 @@
           ? (ok ? 'We have received your request and sent a copy to ' + data.epost + '. ' : '') + 'We will call you as soon as we can to arrange a site visit. If it is snowing, we are probably sitting in a wheel loader, but we have not forgotten you. In a hurry? Call +47 905 55 989.'
           : (ok ? 'Vi har mottatt forespørselen din og sendt en kopi til ' + data.epost + '. ' : '') + 'Vi ringer deg snarest for å avtale befaring. Laver det ned, sitter vi nok i en hjullaster, men vi har ikke glemt deg. Haster det? Ring 905 55 989.';
         document.getElementById('demo').hidden = ok;
+        if (!ok){
+          /* skjemaet kom ikke fram: lag ferdig utfylt e-post og SMS så forespørselen ikke går tapt */
+          var lines = [['Navn',data.navn],['Telefon',data.telefon],['E-post',data.epost],['Firma',data.firma],['Kundetype',data.kunde],['Tjeneste',data.tjeneste],['Adresse',data.adresse],['Størrelse',data.storrelse],['Befaring',data.befaring],['Beskrivelse',data.beskrivelse]]
+            .filter(function(l){ return l[1]; }).map(function(l){ return l[0] + ': ' + l[1]; });
+          var body = 'Hei Kurt!\n\nJeg ønsker befaring.\n\n' + lines.join('\n');
+          document.getElementById('demo-mail').href = 'mailto:post@kurtsandnes.no?subject=' + encodeURIComponent('Forespørsel om befaring: ' + data.adresse) + '&body=' + encodeURIComponent(body);
+          document.getElementById('demo-sms').href = 'sms:+4790555989?&body=' + encodeURIComponent('Hei Kurt! Jeg ønsker befaring på ' + data.adresse + '. Hilsen ' + data.navn + ', ' + data.telefon);
+        }
       };
       fetch('/api/foresporsel', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
         .then(function(r){ finish(r.ok); }).catch(function(){ finish(false); });
@@ -141,6 +149,13 @@
       bar.style.left = pct(st); bar.style.width = 'calc(' + pct(en) + ' - ' + pct(st) + ')'; if (!r.e) bar.className = 'open';
       tr.appendChild(bar); tl.appendChild(row);
     });
+  }
+
+  /* ---------- rolig innfading av seksjoner ---------- */
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && q.get('jump') === null){
+    var rv = document.querySelectorAll('.sec-head, .svc-list li, .befaring, .digital, .svc-photo, .sc, .person, .unit, .case, .yr, .quick, .form-wrap, .cabshot, .active-box, .collage button');
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('rv'); io.observe(el); } });
   }
 
   /* ---------- Lenis + GSAP (felles) ---------- */

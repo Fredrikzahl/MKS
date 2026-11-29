@@ -1,7 +1,8 @@
 <!-- title:Brøyting i Tromsø · Maskinentreprenør Kurt Sandnes AS | desc:Maskinentreprenør Kurt Sandnes AS. Brøyting og vintervedlikehold for borettslag, bedrifter og offentlige foretak i Tromsø siden 1997. | home:1 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Maskinentreprenør Kurt Sandnes AS","description":"Brøyting, strøing og bortkjøring av snø for borettslag, bedrifter og offentlige bygg i Tromsø siden 1997.","telephone":"+4790555989","email":"post@kurtsandnes.no","foundingDate":"1997-03","taxID":"989510800","address":{"@type":"PostalAddress","streetAddress":"Langsundveien 918","postalCode":"9130","addressLocality":"Hansnes","addressCountry":"NO"},"areaServed":{"@type":"City","name":"Tromsø"},"image":"img/hs-volvo_hjullastere.webp","logo":"img/logo-maskin.png"}</script>
 <section class="film" id="film" aria-label="Forside">
-  <img class="still" src="img/film-1.webp" alt="" aria-hidden="true" width="1600" height="1200" fetchpriority="high"><video id="reel" poster="img/film-1.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="img/reel.mp4" type="video/mp4"><source src="img/reel.webm" type="video/webm"></video>
+  <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/reel-poster-m.webp" width="384" height="576"><img class="still" src="img/reel-poster.webp" alt="" aria-hidden="true" width="768" height="576" fetchpriority="high"></picture>
+  <video id="reel" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1"><source media="(max-width:700px) and (orientation:portrait)" src="img/reel-m.mp4" type="video/mp4"><source src="img/reel-d.webm" type="video/webm"><source src="img/reel-d.mp4" type="video/mp4"></video>
   <div class="shade" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
@@ -12,7 +13,8 @@
     <h1><span class="no"><span class="split">Når snøen kommer,</span><br><span class="split y">er vi allerede der.</span></span><span class="en"><span class="split">When the snow comes,</span><br><span class="split y">we are already there.</span></span></h1>
     <p class="lede">{{L("For borettslag, bedrifter og offentlige anlegg. Tre toppmoderne Volvo L70H2 og faste folk, natt og dag.", "For housing co-ops, businesses and public sites. Three state-of-the-art Volvo L70H2 and a steady crew, night and day.")}}</p>
     <ul class="chips"><li>{{L("Brøyting", "Snow clearing")}}</li><li>{{L("Strøing", "Gritting")}}</li><li>{{L("Bortkjøring av snø", "Snow removal")}}</li><li>{{L("Beredskap hele sesongen", "On call all season")}}</li></ul>
-    <div class="ctas"><a class="btn" href="#kontakt">{{L("Be om befaring", "Request a site visit")}}</a><a class="btn ghost" href="tel:+4790555989">{{L("Ring 905 55 989", "Call 905 55 989")}}</a><a class="btn ghost" href="mailto:post@kurtsandnes.no">{{L("Send oss en e-post", "Email us")}}</a></div>
+    <div class="ctas"><a class="btn" href="{{TEL}}">{{I:phone}}{{L("Ring Kurt · 905 55 989", "Call Kurt · +47 905 55 989")}}</a><a class="btn ghost" href="#kontakt">{{I:cal}}{{L("Be om befaring", "Request a site visit")}}</a></div>
+    <p class="alt-contact">{{L("Eller", "Or")}} <a href="{{SMS}}">{{L("send en SMS", "send a text")}}</a> {{L("eller", "or")}} <a href="{{MAIL}}">{{L("en e-post", "an email")}}</a>. {{L("Kurt svarer selv.", "Kurt answers himself.")}}</p>
   </div>
 
   <div class="hud" aria-hidden="true">
@@ -66,6 +68,12 @@
     <div class="sec-head">
       <p class="eyebrow">{{L("Kontakt", "Contact")}}</p>
       <h2>{{L("Be om befaring", "Request a site visit")}}</h2>
+      <div class="quick" role="list">
+        <a class="qc call" role="listitem" href="{{TEL}}">{{I:phone}}<span><b>{{L("Ring Kurt", "Call Kurt")}}</b><em>905 55 989</em></span></a>
+        <a class="qc" role="listitem" href="{{SMS}}">{{I:sms}}<span><b>{{L("Send SMS", "Send a text")}}</b><em>{{L("Svar når maskinen står", "Reply when the machine stops")}}</em></span></a>
+        <a class="qc" role="listitem" href="{{MAIL}}">{{I:mail}}<span><b>{{L("Send e-post", "Send an email")}}</b><em>post@kurtsandnes.no</em></span></a>
+      </div>
+      <p class="or-form">{{L("Eller fyll ut skjemaet, så ringer vi deg for å avtale befaring. Det tar under ett minutt.", "Or fill in the form and we will call you to arrange a site visit. It takes less than a minute.")}}</p>
       <p class="promise-box">{{L("Vi tar kontakt snarest, med mindre det snør. Da er vi ute og brøyter, for kundene våre kommer alltid først. Det gjør du også, når du blir en av dem.", "We will get back to you as soon as we can, unless it is snowing. Then we are out clearing, because our customers always come first. So will you, once you are one of them.")}}</p>
     </div>
     <div class="form-wrap">
@@ -131,17 +139,14 @@
         <div class="done-box" id="done" hidden>
           <h3 id="done-h"></h3>
           <p id="done-p"></p>
-          <p class="demo" id="demo" hidden>{{L("Forhåndsvisning: skjemaet sender ikke e-post ennå. Det kobles til post@kurtsandnes.no når siden publiseres.", "Preview: the form does not send email yet.")}}</p>
+          <div class="demo" id="demo" hidden><p>{{L("Skjemaet fikk ikke sendt forespørselen akkurat nå. Send den heller rett til Kurt, så er du sikker på at den kommer fram:", "The form could not send your request just now. Send it straight to Kurt instead, so you know it arrives:")}}</p><div class="ctas"><a class="btn dark" id="demo-mail" href="{{MAIL}}">{{I:mail}}{{L("Send som e-post", "Send as email")}}</a><a class="btn back" id="demo-sms" href="{{SMS}}">{{I:sms}}{{L("Send som SMS", "Send as text")}}</a><a class="btn back" href="{{TEL}}">{{I:phone}}905 55 989</a></div></div>
         </div>
       </div>
       <aside class="aside">
-        <h3>{{L("Haster det?", "In a hurry?")}}</h3>
-        <p>{{L("Ring Kurt direkte:", "Call Kurt directly:")}}</p>
-        <div class="phone">905 55 989</div>
-        <button type="button" class="copy">{{L("Kopier nummer", "Copy number")}}</button>
-        <h3 style="margin-top:10px">{{L("Heller e-post?", "Prefer email?")}}</h3>
-        <a class="mail" href="mailto:post@kurtsandnes.no">post@kurtsandnes.no</a>
-        <button type="button" class="copy" data-copy="post@kurtsandnes.no">{{L("Kopier e-post", "Copy email")}}</button>
+        <div class="who"><img src="img/folk/kurt.webp" alt="Kurt Sandnes" width="800" height="1000" loading="lazy"><div><h3>Kurt Sandnes</h3><p>{{L("Daglig leder. Det er ham du snakker med når du ringer.", "Managing director. He is the one who answers when you call.")}}</p></div></div>
+        <a class="phone" href="{{TEL}}">{{I:phone}}905 55 989</a>
+        <a class="mail" href="{{MAIL}}">{{I:mail}}post@kurtsandnes.no</a>
+        <div class="aside-row"><button type="button" class="copy">{{L("Kopier nummer", "Copy number")}}</button><button type="button" class="copy" data-copy="post@kurtsandnes.no">{{L("Kopier e-post", "Copy email")}}</button><a class="copy" href="kurt-sandnes.vcf" download>{{I:card}}{{L("Lagre kontakt", "Save contact")}}</a></div>
       </aside>
     </div>
   </div>
