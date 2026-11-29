@@ -92,7 +92,7 @@ def page(name):
             order += c[:1]; c = c[1:]
         for n in order:
             w, h = subprocess.check_output(['identify', '-format', '%w %h', os.path.join(gdir, n)]).decode().split()
-            items.append(f'<button type="button" aria-label="Vis større"><img src="img/g/{n}" alt="Fra vinterdriften" data-alt-en="From the winter work" width="{w}" height="{h}" loading="lazy"></button>')
+            items.append(f'<li><button type="button" class="frame" aria-label="Vis bilde {len(items)+1} i stor størrelse"><img src="img/g/{n}" alt="Fra vinterdriften" data-alt-en="From the winter work" width="{w}" height="{h}" loading="lazy" decoding="async"></button></li>')
         body = body.replace('{{GALLERY}}', ''.join(items))
     return title, desc, home, header(name, home) + '\n<main id="main">\n' + body + '\n</main>\n' + FOOTER() + '\n' + mcta(home)
 
