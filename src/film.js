@@ -2,29 +2,33 @@
   var mks = window.mks || {};
   var vid = document.getElementById('reel'), filmEl = document.getElementById('film');
 
-  /* video i bakgrunnen: spiller av seg selv, ingen scrolling nødvendig */
+  /* video i bakgrunnen: spiller av seg selv, ingen scrolling nødvendig.
+     Stillbildet under er nøyaktig første bilde i filmen, så overgangen fra bilde til film ikke hopper.
+     Filmen er klippet som en sømløs loop (ingen svart blink mellom rundene). */
+  var play = function(){};
   if (vid){
-    vid.muted = true;
-    var play = function(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); };
-    if (mks.reduce){ vid.removeAttribute('autoplay'); vid.pause(); }
-    else { play(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) play(); }); }
-    vid.addEventListener('playing', function(){ vid.classList.add('on'); });
-    /* noen mobiler (f.eks. iPhone i strømsparing) stopper autoplay: prøv igjen ved første berøring eller scroll */
-    var kick = function(){ if (vid.paused && !mks.reduce && window.scrollY < filmEl.offsetHeight) play(); };
-    /* reserve: får vi ikke spilt filmen, bytt stillbildet med en animert versjon som alltid går */
-    var still = document.querySelector('.film .still');
-    var t0 = -1, anim = false;
+    vid.muted = true; vid.defaultMuted = true; vid.setAttribute('muted', '');
+    var still = document.querySelector('.film .still'), anim = false, blocked = false;
+    var portrait = window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
     function fallback(){
+      /* bare når nettleseren nekter å spille (f.eks. iPhone i strømsparing): bytt til en animert versjon */
       if (anim || mks.reduce || !still) return; anim = true;
-      var a = new Image(); a.onload = function(){ still.src = a.src; still.classList.add('anim'); vid.classList.remove('on'); }; a.src = 'img/reel-anim.webp';
+      var a = new Image(); a.onload = function(){ if (!vid.classList.contains('on')){ still.src = a.src; var src = still.parentNode.querySelector('source'); if (src) src.srcset = a.src; } };
+      a.src = portrait ? 'img/reel-anim-m.webp' : 'img/reel-anim.webp';
     }
-    /* sjekk at filmen faktisk går fremover; står den stille mens toppen vises, bruk animert reserve */
-    [1500, 3500].forEach(function(ms){ setTimeout(function(){
-      if (window.scrollY > filmEl.offsetHeight) return;
-      if (vid.paused || vid.readyState < 3 || vid.currentTime === t0) fallback();
-      t0 = vid.currentTime;
-    }, ms); });
-    vid.addEventListener('playing', function(){ if (anim){ still.classList.remove('anim'); } });
+    play = function(){
+      if (mks.reduce) return;
+      var p = vid.play();
+      if (p && p.catch) p.catch(function(e){ if (e && e.name === 'NotAllowedError'){ blocked = true; fallback(); } });
+    };
+    if (mks.reduce){ vid.removeAttribute('autoplay'); vid.preload = 'none'; vid.pause(); }
+    else { play(); document.addEventListener('visibilitychange', function(){ if (!document.hidden && window.scrollY < filmEl.offsetHeight) play(); }); }
+    /* vis filmen først når den faktisk går, og tone den inn over stillbildet */
+    vid.addEventListener('playing', function(){ vid.classList.add('on'); });
+    /* står den fortsatt på pause etter noen sekunder (ikke bare buffrer), bruk animert reserve */
+    setTimeout(function(){ if (vid.paused && !mks.reduce && window.scrollY < filmEl.offsetHeight) fallback(); }, 4000);
+    /* noen mobiler slipper autoplay først ved første berøring */
+    var kick = function(){ if (vid.paused && !mks.reduce && window.scrollY < filmEl.offsetHeight) play(); };
     ['touchstart','pointerdown','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev, kick, {passive:true, once:true}); });
   }
 
