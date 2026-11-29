@@ -11,6 +11,8 @@ ROOT = os.path.dirname(SRC)
 def L(no, en):
     return f'<span class="no">{no}</span><span class="en">{en}</span>'
 
+# Web3Forms-nøkkel for post@kurtsandnes.no (hentes gratis på web3forms.com). Tom = skjemaet viser e-post/SMS-reserven.
+WEB3FORMS_KEY = '3777e1d9-5702-450e-980d-34c2da46d988'
 TEL = 'tel:+4790555989'
 SMS = 'sms:+4790555989?&body=Hei%20Kurt!%20'
 MAIL = 'mailto:post@kurtsandnes.no?subject=Br%C3%B8yting%20%2F%20befaring'
@@ -81,7 +83,7 @@ def page(name):
     body = re.sub(r'\{\{L\("(.*?)",\s*"(.*?)"\)\}\}', lambda mm: L(mm.group(1), mm.group(2)), body, flags=re.S)
     body = body.replace('{{CTA}}', cta_band())
     body = re.sub(r'\{\{I:(\w+)\}\}', lambda mm: I(mm.group(1)), body)
-    body = body.replace('{{TEL}}', TEL).replace('{{SMS}}', SMS).replace('{{MAIL}}', MAIL)
+    body = body.replace('{{TEL}}', TEL).replace('{{SMS}}', SMS).replace('{{MAIL}}', MAIL).replace('{{WEB3FORMS_KEY}}', WEB3FORMS_KEY)
     if '{{GALLERY}}' in body:
         import subprocess
         gdir = os.path.join(ROOT, 'public', 'img', 'g'); items = []

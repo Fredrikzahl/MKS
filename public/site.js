@@ -50,7 +50,7 @@
       kunde:['Velg hvem du er.','Choose who you are.'], tjeneste:['Velg hva du trenger.','Choose what you need.'],
       adresse:['Skriv inn adressen for oppdraget.','Enter the address of the job.'], navn:['Skriv inn navnet ditt.','Enter your name.'],
       telefon:['Skriv inn et telefonnummer med 8 siffer.','Enter a phone number with at least 8 digits.'],
-      epost:['Skriv inn en gyldig e-postadresse, så får du kopi av forespørselen.','Enter a valid email address so we can send you a copy.']
+      epost:['Skriv inn en gyldig e-postadresse, så Kurt kan svare deg.','Enter a valid email address so Kurt can reply.']
     };
     var t = function(k){ return M[k][root.lang === 'en' ? 1 : 0]; };
     var val = function(n){ var el = form.elements[n]; return el ? (el.value || '').trim() : ''; };
@@ -71,7 +71,7 @@
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var m = check(3); if (m){ err.textContent = m; err.hidden = false; return; }
-      var data = {}; new FormData(form).forEach(function(v,k){ data[k] = v; }); data.sprak = root.lang;
+      var data = {}; new FormData(form).forEach(function(v,k){ if (k !== 'botcheck') data[k] = v; }); data.sprak = root.lang;
       send.disabled = true;
       var finish = function(ok){
         form.hidden = true; document.getElementById('steps').hidden = true;
@@ -79,8 +79,8 @@
         document.getElementById('done').hidden = false;
         document.getElementById('done-h').textContent = (en ? 'Thank you, ' : 'Takk, ') + first + '!';
         document.getElementById('done-p').textContent = en
-          ? (ok ? 'We have received your request and sent a copy to ' + data.epost + '. ' : '') + 'We will call you as soon as we can to arrange a site visit. If it is snowing, we are probably sitting in a wheel loader, but we have not forgotten you. In a hurry? Call +47 905 55 989.'
-          : (ok ? 'Vi har mottatt forespørselen din og sendt en kopi til ' + data.epost + '. ' : '') + 'Vi ringer deg snarest for å avtale befaring. Laver det ned, sitter vi nok i en hjullaster, men vi har ikke glemt deg. Haster det? Ring 905 55 989.';
+          ? (ok ? 'Your request has been sent to Kurt. ' : '') + 'We will call you as soon as we can to arrange a site visit. If it is snowing, we are probably sitting in a wheel loader, but we have not forgotten you. In a hurry? Call +47 905 55 989.'
+          : (ok ? 'Forespørselen din er sendt til Kurt. ' : '') + 'Vi ringer deg snarest for å avtale befaring. Laver det ned, sitter vi nok i en hjullaster, men vi har ikke glemt deg. Haster det? Ring 905 55 989.';
         document.getElementById('demo').hidden = ok;
         if (!ok){
           /* skjemaet kom ikke fram: lag ferdig utfylt e-post og SMS så forespørselen ikke går tapt */
@@ -91,8 +91,15 @@
           document.getElementById('demo-sms').href = 'sms:+4790555989?&body=' + encodeURIComponent('Hei Kurt! Jeg ønsker befaring på ' + data.adresse + '. Hilsen ' + data.navn + ', ' + data.telefon);
         }
       };
-      fetch('/api/foresporsel', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
-        .then(function(r){ finish(r.ok); }).catch(function(){ finish(false); });
+      /* Web3Forms sender skjemaet rett til Kurts e-post. Ingen server, ingen DNS; bare nøkkelen i data-key.
+         Mangler nøkkelen eller feiler sendingen, får kunden ferdig utfylt e-post eller SMS i stedet. */
+      var key = form.dataset.key;
+      if (!key || form.elements.botcheck.checked){ finish(false); return; }
+      var LBL = {kunde:'Kundetype', tjeneste:'Tjeneste', beskrivelse:'Beskrivelse', adresse:'Adresse', storrelse:'Størrelse', navn:'Navn', firma:'Firma / borettslag', telefon:'Telefon', epost:'E-post', befaring:'Befaring', sprak:'Språk'};
+      var payload = {access_key:key, subject:'Ny forespørsel om befaring: ' + data.adresse, from_name:'Nettsiden kurtsandnes.no', replyto:data.epost};
+      Object.keys(LBL).forEach(function(k){ if (data[k]) payload[LBL[k]] = data[k]; });
+      fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)})
+        .then(function(r){ return r.json().then(function(j){ finish(r.ok && j.success); }); }).catch(function(){ finish(false); });
     });
   }
 
@@ -101,22 +108,22 @@
   if (lb){
     var lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
     var frames = [].slice.call(document.querySelectorAll('.frames .frame')), cur = -1;
-    function show(i){
+    var lbShow = function(i){
       if (!frames.length) return; cur = (i + frames.length) % frames.length;
       var im = frames[cur].querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt;
       if (cnt) cnt.textContent = (cur + 1) + ' / ' + frames.length;
-    }
-    frames.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); lb.showModal(); }); });
+    };
+    frames.forEach(function(b, i){ b.addEventListener('click', function(){ lbShow(i); lb.showModal(); }); });
     document.querySelectorAll('.collage button, button.zoom').forEach(function(b){
       b.addEventListener('click', function(){ var i = b.querySelector('img'); cur = -1; if (cnt) cnt.textContent = ''; lbImg.src = b.dataset.full || i.src; lbImg.alt = i.alt; lb.showModal(); });
     });
     var pv = lb.querySelector('.prev'), nx = lb.querySelector('.next');
-    if (pv) pv.addEventListener('click', function(e){ e.stopPropagation(); show(cur - 1); });
-    if (nx) nx.addEventListener('click', function(e){ e.stopPropagation(); show(cur + 1); });
-    lb.addEventListener('keydown', function(e){ if (cur < 0) return; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    if (pv) pv.addEventListener('click', function(e){ e.stopPropagation(); lbShow(cur - 1); });
+    if (nx) nx.addEventListener('click', function(e){ e.stopPropagation(); lbShow(cur + 1); });
+    lb.addEventListener('keydown', function(e){ if (cur < 0) return; if (e.key === 'ArrowLeft') lbShow(cur - 1); if (e.key === 'ArrowRight') lbShow(cur + 1); });
     var sx = null;
     lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
-    lb.addEventListener('touchend', function(e){ if (sx === null || cur < 0) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+    lb.addEventListener('touchend', function(e){ if (sx === null || cur < 0) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) lbShow(cur + (dx < 0 ? 1 : -1)); sx = null; });
     lb.addEventListener('click', function(e){ if (e.target === lb || e.target.closest('.x')) lb.close(); });
   }
 

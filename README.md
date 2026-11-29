@@ -4,14 +4,11 @@ Nettsiden til Kurt Sandnes AS: brøyting og vintervedlikehold i Tromsø siden 19
 
 - `public/` er den ferdige siden som Vercel publiserer.
 - `src/` er kilden: sidene i `src/pages/`, stil i `site.css`, skript i `site.js` og scroll-filmen i `film.js`. `build.py` bygger `public/` på nytt.
-- `api/foresporsel.js` sender skjemaet på forsiden til post@kurtsandnes.no, med kopi til kunden, via Resend.
+- Skjemaet på forsiden sendes med [Web3Forms](https://web3forms.com) rett til post@kurtsandnes.no. Ingen server, ingen DNS og ingen miljøvariabler.
 
-## Oppsett i Vercel
+## Skjemaet
 
-Legg inn disse miljøvariablene:
+1. Gå til web3forms.com, skriv inn post@kurtsandnes.no og trykk «Create Access Key». Nøkkelen kommer på e-post dit.
+2. Lim nøkkelen inn i `WEB3FORMS_KEY` øverst i `src/build.py` og kjør `python3 src/build.py`.
 
-- `RESEND_API_KEY` er API-nøkkelen fra resend.com. Domenet kurtsandnes.no må være verifisert der.
-- `MAIL_FROM` er valgfri. Standard er `Kurt Sandnes AS <post@kurtsandnes.no>`.
-- `MAIL_TO` er valgfri. Standard er `post@kurtsandnes.no`.
-
-Uten `RESEND_API_KEY` viser skjemaet en melding om at det ikke er koblet til ennå.
+Uten nøkkel, eller hvis sendingen feiler, får kunden en ferdig utfylt e-post og SMS til Kurt i stedet, så ingen forespørsler går tapt.

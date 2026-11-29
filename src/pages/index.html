@@ -79,7 +79,7 @@
     <div class="form-wrap">
       <div>
         <ol class="steps" id="steps"><li class="on"><em>1</em>{{L("Oppdraget", "The job")}}</li><li><em>2</em>{{L("Adresse", "Address")}}</li><li><em>3</em>{{L("Kontaktinfo", "Your details")}}</li></ol>
-        <form id="f" novalidate>
+        <form id="f" novalidate data-key="{{WEB3FORMS_KEY}}"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <fieldset data-step="1">
             <legend>{{L("Hva gjelder det?", "What do you need?")}}</legend>
             <div class="q"><span class="lab" id="l-who">{{L("Hvem er du?", "Who are you?")}}</span>
@@ -119,7 +119,7 @@
             </div>
             <div class="row2">
               <div class="q"><label for="tlf">{{L("Telefon", "Phone")}}</label><input type="tel" id="tlf" name="telefon" autocomplete="tel" inputmode="tel"></div>
-              <div class="q"><label for="epost">{{L("E-post", "Email")}} <span class="hint">{{L("(du får kopi)", "(you get a copy)")}}</span></label><input type="email" id="epost" name="epost" autocomplete="email"></div>
+              <div class="q"><label for="epost">{{L("E-post", "Email")}} <span class="hint">{{L("(så Kurt kan svare)", "(so Kurt can reply)")}}</span></label><input type="email" id="epost" name="epost" autocomplete="email"></div>
             </div>
             <div class="q"><span class="lab" id="l-when">{{L("Når passer befaring?", "When suits a site visit?")}}</span>
               <div class="choices" role="radiogroup" aria-labelledby="l-when">

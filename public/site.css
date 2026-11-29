@@ -646,3 +646,4 @@ dialog.lb-gal .prev{left:max(14px,env(safe-area-inset-left,0px))}
 dialog.lb-gal .next{right:max(14px,env(safe-area-inset-right,0px))}
 dialog.lb-gal .count{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--frost);margin:0}
 @media (max-width:620px){dialog.lb-gal .nav{width:42px;height:42px;font-size:1.6rem;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:none}dialog.lb-gal img{max-height:76vh}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
