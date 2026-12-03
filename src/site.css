@@ -649,3 +649,8 @@ dialog.lb-gal .count{position:fixed;bottom:calc(16px + env(safe-area-inset-botto
 .film .hud{right:calc(var(--gut-r) + 150px)}
 @media (max-width:760px){.reel-btn{bottom:auto;top:calc(130px + env(safe-area-inset-top,0px))}}
 #reel.off{opacity:0!important}
+
+/* logo (Kurt sin hjullaster-logo) */
+.brand img{width:auto;height:70px;opacity:1}
+.foot .lockup img{width:min(280px,100%);height:auto;margin:0}
+@media (max-width:960px){.brand img{width:auto;height:54px}}

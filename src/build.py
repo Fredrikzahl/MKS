@@ -36,8 +36,7 @@ def header(active, home):
     cta = f'<a class="btn" href="{"#kontakt" if home else "index.html#kontakt"}">{L("Be om befaring", "Request a site visit")}</a>'
     return f'''<header class="top">
   <a class="brand" href="index.html" aria-label="Kurt Sandnes AS">
-    <img src="img/logo-maskin.png" alt="" width="60" height="31">
-    <span><b><i>Maskinentreprenør</i> Kurt Sandnes AS</b><small>{L("Brøyting · Tromsø · siden 1997", "Snow clearing · Tromsø · since 1997")}</small></span>
+    <img src="img/logo-mks-sm.png" alt="Maskinentreprenør Kurt Sandnes AS" width="360" height="212">
   </a>
   <div class="right">
     <nav class="nav" id="nav" aria-label="Meny">{links}{cta}</nav>
@@ -49,7 +48,7 @@ def header(active, home):
 FOOTER = lambda: f'''<footer>
   <div class="wrap">
     <div class="foot">
-      <div class="lockup"><img src="img/logo-maskin.png" alt="" width="140" height="72"><b>Maskinentreprenør<br>Kurt Sandnes AS</b></div>
+      <div class="lockup"><img src="img/logo-mks.png" alt="Maskinentreprenør Kurt Sandnes AS" width="720" height="424" loading="lazy"></div>
       <div><h4>{L("Kontakt", "Contact")}</h4><p>Kurt Sandnes<br><a href="{TEL}">{I("phone")}905 55 989</a><br><a href="{SMS}">{I("sms")}{L("Send SMS", "Send a text")}</a><br><a href="{MAIL}">{I("mail")}post@kurtsandnes.no</a><br><a href="https://www.facebook.com/sandneskurt/" rel="noopener" target="_blank">{I("fb")}Facebook</a><br><a href="kurt-sandnes.vcf" download>{I("card")}{L("Lagre kontakt", "Save contact")}</a></p></div>
       <div><h4>{L("Firmaadresse", "Company address")}</h4><p>Langsundveien 918<br>9130 Hansnes</p></div>
       <div><h4>{L("Verksted", "Workshop")}</h4><p>Alkevegen 10B<br>9015 Tromsø</p></div>
