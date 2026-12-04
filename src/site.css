@@ -654,3 +654,17 @@ dialog.lb-gal .count{position:fixed;bottom:calc(16px + env(safe-area-inset-botto
 .brand img{width:auto;height:70px;opacity:1}
 .foot .lockup img{width:min(280px,100%);height:auto;margin:0}
 @media (max-width:960px){.brand img{width:auto;height:54px}}
+
+/* skjema: feil og personvern */
+.done-box.fail h3{color:var(--beacon)}
+.done-box:focus{outline:none}
+.demo .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.demo p{margin:16px 0 10px}
+.privacy-note{margin:14px 0 0;font-size:.85rem;opacity:.8}
+.privacy-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.prose{max-width:68ch;display:grid;gap:8px}
+.prose h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:28px 0 4px;line-height:1.1}
+.prose p,.prose li{line-height:1.6}
+.prose ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.prose a:not(.btn){color:var(--beacon)}

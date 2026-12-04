@@ -136,11 +136,12 @@
             <button type="button" class="btn dark" id="next">{{L("Neste", "Next")}}</button>
             <button type="submit" class="btn" id="send" hidden>{{L("Send forespørsel", "Send request")}}</button>
           </div>
+          <p class="privacy-note">{{L("Opplysningene brukes bare til å svare på forespørselen din.", "Your details are only used to reply to your request.")}} <a href="personvern.html">{{L("Les personvernerklæringen", "Read the privacy statement")}}</a>.</p>
         </form>
         <div class="done-box" id="done" hidden>
           <h3 id="done-h"></h3>
           <p id="done-p"></p>
-          <div class="demo" id="demo" hidden><p>{{L("Skjemaet fikk ikke sendt forespørselen akkurat nå. Send den heller rett til Kurt, så er du sikker på at den kommer fram:", "The form could not send your request just now. Send it straight to Kurt instead, so you know it arrives:")}}</p><div class="ctas"><a class="btn dark" id="demo-mail" href="{{MAIL}}">{{I:mail}}{{L("Send som e-post", "Send as email")}}</a><a class="btn back" id="demo-sms" href="{{SMS}}">{{I:sms}}{{L("Send som SMS", "Send as text")}}</a><a class="btn back" href="{{TEL}}">{{I:phone}}905 55 989</a></div></div>
+          <div class="demo" id="demo" hidden><div class="ctas"><button type="button" class="btn" id="retry">{{L("Prøv igjen", "Try again")}}</button><a class="btn dark" href="{{TEL}}">{{I:phone}}{{L("Ring 905 55 989", "Call +47 905 55 989")}}</a></div><p>{{L("Eller send det du fylte ut rett til Kurt:", "Or send what you filled in straight to Kurt:")}}</p><div class="ctas"><a class="btn back" id="demo-mail" href="{{MAIL}}">{{I:mail}}{{L("Send som e-post", "Send as email")}}</a><a class="btn back" id="demo-sms" href="{{SMS}}">{{I:sms}}{{L("Send som SMS", "Send as text")}}</a></div></div>
         </div>
       </div>
       <aside class="aside">

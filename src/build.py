@@ -53,7 +53,7 @@ FOOTER = lambda: f'''<footer>
       <div><h4>{L("Firmaadresse", "Company address")}</h4><p>Langsundveien 918<br>9130 Hansnes</p></div>
       <div><h4>{L("Verksted", "Workshop")}</h4><p>Alkevegen 10B<br>9015 Tromsø</p></div>
     </div>
-    <div class="legal"><span>Org.nr. 989 510 800</span><span>{L("Etablert mars 1997", "Established March 1997")}</span><span>{L("Brøyting og vintervedlikehold i Tromsø", "Snow clearing and winter maintenance in Tromsø")}</span></div>
+    <div class="legal"><span>Org.nr. 989 510 800</span><span>{L("Etablert mars 1997", "Established March 1997")}</span><span>{L("Brøyting og vintervedlikehold i Tromsø", "Snow clearing and winter maintenance in Tromsø")}</span><a href="personvern.html">{L("Personvern", "Privacy")}</a></div>
   </div>
 </footer>'''
 

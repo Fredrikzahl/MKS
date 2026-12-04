@@ -75,13 +75,18 @@
       send.disabled = true;
       var finish = function(ok){
         form.hidden = true; document.getElementById('steps').hidden = true;
-        var first = data.navn.split(' ')[0], en = root.lang === 'en';
-        document.getElementById('done').hidden = false;
-        document.getElementById('done-h').textContent = (en ? 'Thank you, ' : 'Takk, ') + first + '!';
-        document.getElementById('done-p').textContent = en
-          ? (ok ? 'Your request has been sent to Kurt. ' : '') + 'We will call you as soon as we can to arrange a site visit. If it is snowing, we are probably sitting in a wheel loader, but we have not forgotten you. In a hurry? Call +47 905 55 989.'
-          : (ok ? 'Forespørselen din er sendt til Kurt. ' : '') + 'Vi ringer deg snarest for å avtale befaring. Laver det ned, sitter vi nok i en hjullaster, men vi har ikke glemt deg. Haster det? Ring 905 55 989.';
+        var first = data.navn.split(' ')[0], en = root.lang === 'en', box = document.getElementById('done');
+        box.hidden = false; box.classList.toggle('fail', !ok);
+        document.getElementById('done-h').textContent = ok
+          ? (en ? 'Thank you, ' : 'Takk, ') + first + '!'
+          : (en ? 'Your request was not sent' : 'Forespørselen ble ikke sendt');
+        document.getElementById('done-p').textContent = ok
+          ? (en ? 'Your request has been sent to Kurt. We will call you as soon as we can to arrange a site visit. If it is snowing, we are probably sitting in a wheel loader, but we have not forgotten you. In a hurry? Call +47 905 55 989.'
+                : 'Forespørselen din er sendt til Kurt. Vi ringer deg snarest for å avtale befaring. Laver det ned, sitter vi nok i en hjullaster, men vi har ikke glemt deg. Haster det? Ring 905 55 989.')
+          : (en ? 'Something went wrong, so Kurt has not received your request. Please try again, or contact Kurt directly by phone on +47 905 55 989 or by email at post@kurtsandnes.no.'
+                : 'Noe gikk galt, så Kurt har ikke fått forespørselen din. Prøv igjen, eller kontakt Kurt direkte på telefon 905 55 989 eller e-post post@kurtsandnes.no.');
         document.getElementById('demo').hidden = ok;
+        box.setAttribute('tabindex', '-1'); box.focus({preventScroll:true});
         if (!ok){
           /* skjemaet kom ikke fram: lag ferdig utfylt e-post og SMS så forespørselen ikke går tapt */
           var lines = [['Navn',data.navn],['Telefon',data.telefon],['E-post',data.epost],['Firma',data.firma],['Kundetype',data.kunde],['Tjeneste',data.tjeneste],['Adresse',data.adresse],['Størrelse',data.storrelse],['Befaring',data.befaring],['Beskrivelse',data.beskrivelse]]
@@ -91,6 +96,10 @@
           document.getElementById('demo-sms').href = 'sms:+4790555989?&body=' + encodeURIComponent('Hei Kurt! Jeg ønsker befaring på ' + data.adresse + '. Hilsen ' + data.navn + ', ' + data.telefon);
         }
       };
+      document.getElementById('retry').addEventListener('click', function(){
+        document.getElementById('done').hidden = true; form.hidden = false; document.getElementById('steps').hidden = false;
+        send.disabled = false; show(3); send.focus({preventScroll:true});
+      });
       /* Web3Forms sender skjemaet rett til Kurts e-post. Ingen server, ingen DNS; bare nøkkelen i data-key.
          Mangler nøkkelen eller feiler sendingen, får kunden ferdig utfylt e-post eller SMS i stedet. */
       var key = form.dataset.key;
