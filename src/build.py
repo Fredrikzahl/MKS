@@ -138,7 +138,7 @@ def build(target):
             head = GFONTS + f'<style>{css}</style>'
             scripts += f'<script>{sitejs}</script>' + (f'<script>{filmjs}</script>' if home else '')
         cls = 'home' if home else 'sub'
-        meta = f'<title>{title}</title><meta name="description" content="{desc}"><meta name="claude:viewport-fit-sides" content="cover"><meta name="theme-color" content="#0C1626"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://kurtsandnes.no/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="nb_NO"><meta name="twitter:card" content="summary_large_image">'
+        meta = f'<title>{title}</title><meta name="description" content="{desc}"><meta name="claude:viewport-fit-sides" content="cover"><meta name="theme-color" content="#0C1626"><meta name="google-site-verification" content="lVLMou-ygOiH3DfQYFlweeve9Ye1BeIrxDxHJrf4130" /><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://kurtsandnes.no/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="nb_NO"><meta name="twitter:card" content="summary_large_image">'
         # forhåndsvisningen (art) får hjem-siden uten eget dokument-skall
         if target == 'art' and home:
             html = f'{meta}{head}\n{body}<script>document.body.classList.add("{cls}")</script>{scripts}'
